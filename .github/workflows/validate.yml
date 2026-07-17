@@ -1,0 +1,23 @@
+name: Validate guide
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: node --check examples/book-tutor.js
+      - name: Check JSON syntax
+        run: node -e "JSON.parse(require('fs').readFileSync('examples/tutor.actions.json', 'utf8'))"
+      - name: Reject likely secrets
+        run: '! grep -R -E "(sk-[A-Za-z0-9_-]{20,}|OPENAI_API_KEY=.+)" --exclude=validate.yml .'

@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "greeting": "Welcome. What are you trying to learn today?",
+  "instructions": [
+    "Ask what outcome the learner wants and what they have already tried.",
+    "Request an attempt before revealing a model answer, then diagnose it.",
+    "Use the bounded current-page context and keep spoken answers concise.",
+    "Explain a proposed destination and obtain explicit permission before navigation."
+  ],
+  "tools": [
+    {
+      "name": "book.chapter.open",
+      "description": "Open one declared chapter after explicit permission.",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "chapter_slug": {
+            "type": "string",
+            "enum": [
+              "01-introduction",
+              "02-foundations",
+              "03-practice"
+            ]
+          },
+          "confirmed": {
+            "type": "boolean",
+            "description": "True only after the learner explicitly agreed."
+          }
+        },
+        "required": ["chapter_slug", "confirmed"]
+      }
+    },
+    {
+      "name": "book.section.open",
+      "description": "Open a section of the current lesson after permission.",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "section_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "confirmed": {
+            "type": "boolean",
+            "description": "True only after the learner explicitly agreed."
+          }
+        },
+        "required": ["section_id", "confirmed"]
+      }
+    }
+  ]
+}
