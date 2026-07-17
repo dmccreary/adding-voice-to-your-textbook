@@ -1,0 +1,98 @@
+# Intelligent Textbook — MkDocs Material configuration.
+# Adapted from the book-installer init-textbook template.
+# Add features incrementally with book-installer as the guide grows.
+
+site_name: 'Adding Voice to Your Textbook'
+site_description: 'A practical pattern for adding a page-aware Realtime voice tutor to an interactive textbook'
+site_author: 'Dan Mccreary'
+site_url: 'https://dmccreary.github.io/adding-voice-to-your-textbook/'
+
+# Repository
+repo_name: 'adding-voice-to-your-textbook'
+repo_url: 'https://github.com/dmccreary/adding-voice-to-your-textbook'
+edit_uri: 'blob/main/docs'
+
+# Copyright
+copyright: 'Copyright &copy; 2026 Dan Mccreary. Licensed under <a href="https://github.com/dmccreary/adding-voice-to-your-textbook/blob/main/LICENSE">CC BY-NC-SA 4.0</a> for non-commercial use.'
+
+# Navigation
+# IMPORTANT: do not add navigation.tabs. Intelligent textbooks use side
+# navigation optimized for wide landscape screens.
+nav:
+  - Home: index.md
+  - Tutor Contract: tutor-contract.md
+  - Testing and Safety: testing-and-safety.md
+  - Complete Guide: 'https://github.com/dmccreary/adding-voice-to-your-textbook#readme'
+  - Examples: 'https://github.com/dmccreary/adding-voice-to-your-textbook/tree/main/examples'
+  - License: 'https://github.com/dmccreary/adding-voice-to-your-textbook/blob/main/LICENSE'
+
+# Theme configuration
+theme:
+  name: material
+  palette:
+    primary: indigo
+    accent: orange
+  include_sidebar: true
+  features:
+    - content.code.copy
+    - content.action.edit
+    - navigation.expand
+    - navigation.path
+    - navigation.prune
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - toc.follow
+    - search.suggest
+    - search.highlight
+    - search.share
+
+# Plugins
+plugins:
+  - search
+  # Uncomment after running `pip install "mkdocs-material[imaging]"`:
+  # - social
+
+# Markdown extensions
+markdown_extensions:
+  - md_in_html
+  - admonition
+  - attr_list
+  - footnotes
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.arithmatex:
+      generic: true
+
+# Exclude scratch files and TODOs from build, search, and sitemap.
+exclude_docs: |
+  **/image-prompt*.md
+  **/image-prompts*.md
+  **/cover-prompt.md
+  **/TODO.md
+
+# Rebuild on changes during `mkdocs serve`.
+watch:
+  - docs
+  - mkdocs.yml
+
+# Intelligent-textbook metadata
+extra:
+  generator: false
+  schema: https://dmccreary.github.io/intelligent-textbooks/ns/textbook/v1
+  textbook_name: 'Adding Voice to Your Textbook'
+  textbook_version: '0.1'
+
+  # Google Analytics — uncomment once a property ID exists:
+  # analytics:
+  #   provider: google
+  #   property: G-XXXXXXXXXX
