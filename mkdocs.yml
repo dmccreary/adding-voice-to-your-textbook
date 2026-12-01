@@ -29,6 +29,10 @@ nav:
 # Theme configuration
 theme:
   name: material
+  # Zensical renders Material's "default" icon pack slightly differently;
+  # "classic" keeps icons/behavior matching the existing MkDocs build.
+  variant: classic
+  custom_dir: overrides
   palette:
     primary: indigo
     accent: orange
@@ -74,16 +78,19 @@ markdown_extensions:
       generic: true
 
 # Exclude scratch files and TODOs from build, search, and sitemap.
+# Substring-match globs (not prefix-anchored) so a future file like
+# `mascot-image-prompts.md` is still caught.
 exclude_docs: |
-  **/image-prompt*.md
-  **/image-prompts*.md
-  **/cover-prompt.md
+  **/*image-prompt*.md
+  **/*cover-prompt*.md
   **/TODO.md
 
-# Rebuild on changes during `mkdocs serve`.
-watch:
-  - docs
-  - mkdocs.yml
+# Hooks: MkDocs-only guard that warns when this book is previewed with
+# `mkdocs serve` instead of `zensical serve`. Zensical does not load
+# `hooks:` entries, so this is a no-op there and keeps `mkdocs build
+# --strict` passing clean.
+hooks:
+  - hooks/mkdocs_serve_warning.py
 
 # Intelligent-textbook metadata
 extra:
